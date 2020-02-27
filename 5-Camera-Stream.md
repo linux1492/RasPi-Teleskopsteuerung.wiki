@@ -12,6 +12,8 @@ When a picture should be stored, maybe the preview mode must stop and raspistill
 
 CPU load is very low with all methods on a RPi 3
 
+
+Here some working examples (sorry for the strange parameters)_
 ### Raspistill via TCP with netcat (low fps, slow start)
 This allows a preview of the image adjustments and to save pictures while running (not implemented here)  
 Pi:
