@@ -4,7 +4,7 @@ Having a headless RasPi and a laptop on the field seems the most comfortable way
   
 Using Raspivid or other programs that access the camera will block other applications like raspistill to grab a picture.
 
-Using a raspistill JPG-stream (generated with timelapse) shows the actual preview with the given constrast/brightness/etc. settings. Fastest seems to be ~4 fps with 0,5 sec lag. That gives already a inadequate look and feel.
+Using a raspistill JPG-stream (generated with timelapse) shows the actual preview with the given contrast/brightness/etc. settings. Fastest seems to be ~4 fps with 0,5 sec lag. That gives already a inadequate look and feel.
 
 Not tested with higher resolutions but probably it lags even more.
 
