@@ -37,3 +37,5 @@ We use 17HS4401S standard steppers. (Nema 17, 200 steps per revolution = 1,8°, 
 For the first try we have a 1:3 timing belt drive on 3D printed holders.
 
 
+### USB Gamepad
+Any cheap USB gamepad should work. Ours has 8 buttons and the steering cross.
