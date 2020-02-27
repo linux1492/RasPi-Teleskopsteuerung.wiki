@@ -12,7 +12,7 @@ When a picture should be stored, maybe the preview mode must stop and raspistill
 
 CPU load is very low with all methods on a RPi 3
 
-### Raspistill via TCP (low fps, slow start)
+### Raspistill via TCP with netcat (low fps, slow start)
 This allows a preview of the image adjustments and to save pictures while running (not implemented here)  
 Pi:
 `raspistill -t 0 -tl 0 --exif none --thumb none --nopreview -w 800 -h 600 -q 50 -o - | nc -k -l 5000`
@@ -20,7 +20,7 @@ Pi:
 Client:
 `mplayer -x 800 -y 600 -geometry 0:0 -fps 50 -demuxer lavf ffmpeg://tcp://teleskop:5000`
 
-### Raspivid via TCP
+### Raspivid via TCP with netcat
 The Pi waits for connection and will reconnect after loosing the connection to the client
 
 Pi:
@@ -29,7 +29,7 @@ Pi:
 Client:
 `mplayer -x 1280 -y 720 -geometry 0:0 -fps 50 -demuxer h264es -noborder ffmpeg://tcp://teleskop:5000`
 
-### Raspivid via UDP and netcat (fast but image glitches)
+### Raspivid via UDP with netcat (fast but image glitches)
 Client:
 `nc -u -l -p 5000 teleskop | mplayer -fps 50 -demuxer h264es -`
 
