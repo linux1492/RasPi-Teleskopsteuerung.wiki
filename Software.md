@@ -1,0 +1,16 @@
+### Raspberry Pi
+OS is Raspbian buster.
+Python 3 is used to
+* Read the inputs from Joypad/keyboard (using PyGame)
+* send the desired movement with G-code to the Arduino - command reference: [https://github.com/gnea/grbl/wiki/Grbl-v1.1-Jogging](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Jogging)
+* runs raspistill to capture pictures
+* read the messages from the GRBL-Arduino
+* somehow to show the videostream/preview of the telescope camera
+
+A future plan is to run the Raspberry headless and send data bi-directional to a remote laptop.
+For the video stream we aim for low latency.
+An extra display/monitor and keyboard can also be used but may be unhandy outdoors. 
+
+### Arduino
+The Arduino is flashed with the GRBL Firmware 1.1: [https://github.com/gnea/grbl](https://github.com/gnea/grbl)
+Thats easy and worked out of the box.
