@@ -1,4 +1,14 @@
 ## Hardware Setup
+
+### Pikon telescope
+Telescope from 3D printed parts and Pipe. See here: [https://pikonic.com/](https://pikonic.com/)
+
+### Dobson mount
+Easy to build telescope mount from special plywood (Siebdruckplatte) - not documented yet.
+
+### Raspberry Pi Camera module
+We use V1.3. No experience with V2.0 yet.
+
 ### Raspberry Pi
 We use Model 3 with Raspian but older ones should work too.
 The Raspi runs sends the motion data ([G-code](https://en.wikipedia.org/wiki/G-code)) via USB to an Arduino with GRBL Firmware: [https://github.com/gnea/grbl](https://github.com/gnea/grbl).
