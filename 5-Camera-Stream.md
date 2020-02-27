@@ -10,6 +10,8 @@ Not tested with higher resolutions but probably it lags even more.
 
 When a picture should be stored, maybe the preview mode must stop and raspistill must be called again with the same parameters except a higher resolution.
 
+CPU load is very low with all methods on a RPi 3
+
 ### Raspistill via TCP (low fps, slow start)
 This allows a preview of the image adjustments and to save pictures while running (not implemented here)  
 Pi:
@@ -18,6 +20,15 @@ Pi:
 Client:
 `mplayer -x 800 -y 600 -geometry 0:0 -fps 50 -demuxer lavf ffmpeg://tcp://teleskop:5000`
 
+### Raspivid via TCP
+The Pi waits for connection and will reconnect after loosing the connection to the client
+
+Pi:
+`raspivid  -t 0 -w 800 -h 600 -rot 90 -ih -fps 25 -l -o - | nc -k -l 5000`
+
+Client:
+`mplayer -x 1280 -y 720 -geometry 0:0 -fps 50 -demuxer h264es -noborder ffmpeg://tcp://teleskop:5000`
+
 ### Raspivid via UDP and netcat (fast but image glitches)
 Client:
 `nc -u -l -p 5000 teleskop | mplayer -fps 50 -demuxer h264es -`
@@ -25,13 +36,7 @@ Client:
 Pi:
 `raspivid --timeout 0 --width 800 --height 600 --framerate 25 --listen --inline --output - --rotation 90 --bitrate 5000000 | nc -u 192.168.178.84 5000`
 
-### Raspivid via TCP
-The Pi waits for connection and will also reconnect after loosing the 
-Pi:
-`raspivid  -t 0 -w 800 -h 600 -rot 90 -ih -fps 25 -l -o - | nc -k -l 5000`
-
-Client:
-`mplayer -x 1280 -y 720 -geometry 0:0 -fps 50 -demuxer h264es -noborder ffmpeg://tcp://teleskop:5000`
+UDP does not check the order of send packets. TCP does.
 
 ### Streaming with UV4L to Webbrowser
 This worked fine with ~0,5sec latency in the browser: [http://blog.cudmore.io/post/2019/12/14/Installing-uv4l-on-raspian-buster/](http://blog.cudmore.io/post/2019/12/14/Installing-uv4l-on-raspian-buster/)
