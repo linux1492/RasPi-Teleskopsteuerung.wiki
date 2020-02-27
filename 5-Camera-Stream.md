@@ -40,3 +40,5 @@ UDP does not check the order of send packets. TCP does.
 
 ### Streaming with UV4L to Webbrowser
 This worked fine with ~0,5sec latency in the browser: [http://blog.cudmore.io/post/2019/12/14/Installing-uv4l-on-raspian-buster/](http://blog.cudmore.io/post/2019/12/14/Installing-uv4l-on-raspian-buster/)
+
+Netcat can only stream from one computer to another. UV4L can stream to several. 
