@@ -12,7 +12,7 @@ The shield sits on top of the Arduino. It houses the stepper motor drivers.
 It arranges the I/O pins from the Arduino for more appropriate connections for stepper drivers and the steppers itself, configuration jumpers end stops (if used) and power supply. 
 It contains no electronic parts except capacitors for the motor drivers.
 
-###Power supply
+### Power supply
 We use a 12V 2A powersupply to power the stepper motors and drivers. 12-36V is suitable. This is connected to the GRBL CNC shield.
 5V and 2-3A are needed for the Raspberry Pi. Usually its powered via USB.
 For later mobile use a 12V battery and a step down converter can be used.
@@ -22,7 +22,7 @@ We use one for each axis. The Arduino sends direction and step signals and the d
 There are jumper pins (M0/M1/M2) for each driver on the CNC shield. This sets the amount of microsteps. We bridged all of them to divide a full step (1,8 degree) into 32 microsteps to get a better resolution and smoother movement of the telescope.
 There is a little potentiometer on each driver board. The voltage between ground and the potentiometer must be the half of the desired motor current. We put it on 0,5V for a motor current of 1A. (The CNC-board must be connected to the used voltage input)
 
-###Stepper motor
+### Stepper motor
 We use 17HS4401S standard steppers. (Nema 17, 200 steps per revolution = 1,8°, rated for 1,5A)
 For the first try we have a 1:3 timing belt drive on 3D printed holders.
 
