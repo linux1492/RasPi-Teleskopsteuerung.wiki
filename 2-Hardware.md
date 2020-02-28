@@ -14,7 +14,7 @@ We use Model 3 with Raspian but older ones should work too.
 The Raspi runs sends the motion data ([G-code](https://en.wikipedia.org/wiki/G-code)) via USB to an Arduino with GRBL Firmware: [https://github.com/gnea/grbl](https://github.com/gnea/grbl).
 
 ### Arduino
-The Arduino Uno receives movement commands via USB/serial connection and executes them instantaneously.
+The Arduino Uno receives movement commands via USB/serial connection. The installed firmware GRBL translates this directly into stepper movement signals and keeps track of accerlation, speed, position, limits and much more.
 Its powered with 5V via USB. 
 
 ### GRBL CNC Shield V3
@@ -39,7 +39,21 @@ For the first try we have a 1:3 timing belt drive on 3D printed holders.
 ### USB Gamepad
 Any cheap USB gamepad should work. Ours has 8 buttons and the steering cross.
 
-###Other options
+### Other options
 There is a Raspberry Pi CNC Hat, which is basicly the same as our setup (GRBL-Arduino + CNC-shield + motordrivers). Costs around 50€
 
 [https://wiki.protoneer.co.nz/Raspberry_Pi_CNC](https://wiki.protoneer.co.nz/Raspberry_Pi_CNC)
+
+Here a list of other possible controllboards (usually with different firmware then GRBL).
+
+[https://reprap.org/wiki/List_of_electronics](https://reprap.org/wiki/List_of_electronics)
+
+These are usually faster then the Arduino Uno (means the steppers can also reach higher speeds) and have extras we actually don't need for a telescope control. 
+
+### Worth to try
+There is the PyCNC and the less complex raspigcd project:
+* [https://github.com/pantadeusz/raspigcd](https://github.com/pantadeusz/raspigcd)
+* [https://github.com/Nikolay-Kha/PyCNC](https://github.com/Nikolay-Kha/PyCNC)
+
+both should run directly on the Raspberry and send the signals to the stepper drivers, keeping track of position and accerlation. No Arduino etc. needed.
+Seems suitable for easy linear 2-axis movement.
