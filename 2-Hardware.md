@@ -36,6 +36,10 @@ There is a little potentiometer on each driver board. The voltage between ground
 We use 17HS4401S standard steppers. (Nema 17, 200 steps per revolution = 1,8°, rated for 1,5A)
 For the first try we have a 1:3 timing belt drive on 3D printed holders.
 
-
 ### USB Gamepad
 Any cheap USB gamepad should work. Ours has 8 buttons and the steering cross.
+
+###Other options
+There is a Raspberry Pi CNC Hat, which is basicly the same as our setup (GRBL-Arduino + CNC-shield + motordrivers). Costs around 50€
+
+[https://wiki.protoneer.co.nz/Raspberry_Pi_CNC](https://wiki.protoneer.co.nz/Raspberry_Pi_CNC)
