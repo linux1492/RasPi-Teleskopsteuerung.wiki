@@ -49,11 +49,3 @@ Here a list of other possible controllboards (usually with different firmware th
 [https://reprap.org/wiki/List_of_electronics](https://reprap.org/wiki/List_of_electronics)
 
 These are usually faster then the Arduino Uno (means the steppers can also reach higher speeds) and have extras we actually don't need for a telescope control. 
-
-### Worth to try
-There is the PyCNC and the less complex raspigcd project:
-* [https://github.com/pantadeusz/raspigcd](https://github.com/pantadeusz/raspigcd)
-* [https://github.com/Nikolay-Kha/PyCNC](https://github.com/Nikolay-Kha/PyCNC)
-
-both should run directly on the Raspberry and send the signals to the stepper drivers, keeping track of position and accerlation. No Arduino etc. needed.
-Seems suitable for easy linear 2-axis movement.
