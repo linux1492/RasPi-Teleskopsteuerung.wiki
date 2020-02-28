@@ -16,7 +16,11 @@ The Arduino is flashed with the GRBL Firmware 1.1: [https://github.com/gnea/grbl
 Thats easy and worked out of the box.
 
 Another firmware could be OnStep: [https://github.com/hjd1964/OnStep](https://github.com/hjd1964/OnStep)
-Maybe the easier way.
+Depending on which type is used maybe the easier way. 
 Its especially designed for DIY telescope mounts and brings already all thinkable features (including the common LX200 protocol for interacting with astronomy software)
 
 Both are well documented with an very active community around.
+
+### Other trys
+Using just the Raspberry with the [Adafruit stepper HAT](https://www.adafruit.com/product/2348) didnt work well.
+There is no motor current adjustment and due to Raspian is no real time operating system its very complicated to manage the right timings, set acceleration and keep track of the exact position.
