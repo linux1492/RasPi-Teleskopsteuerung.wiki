@@ -14,3 +14,7 @@ An extra display/monitor and keyboard can also be used but may be unhandy outdoo
 ### Arduino
 The Arduino is flashed with the GRBL Firmware 1.1: [https://github.com/gnea/grbl](https://github.com/gnea/grbl)
 Thats easy and worked out of the box.
+
+Another firmware could be: [OnStep](https://github.com/hjd1964/OnStep).
+Maybe the easier way.
+Its especially designed for DIY telescope mounts and brings already all thinkable features (including the common LX200 protocol for interacting with astronomy software)
