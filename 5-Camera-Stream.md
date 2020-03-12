@@ -31,6 +31,7 @@ Pi:
 
 Client:
 `mplayer -fps 30 -demuxer h264es ffmpeg://tcp://teleskop.local:5000`
+
 or
 `nc teleskop.local 5000 | mplayer -fps 30 -demuxer h264es -`
 
