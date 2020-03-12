@@ -37,7 +37,7 @@ Pi:
 `raspivid -t 0 -w 800 -h 600 -rot 90 -ih -fps 25 -l -o - | nc -k -l 5000`
 
 Client:
-`nc teleskop.local 5000 | mplayer -fps 30 -demuxer h264es`
+`nc teleskop.local 5000 | mplayer -fps 30 -demuxer h264es -`
 
 
 ### Raspivid via UDP with netcat (fast but image glitches)
