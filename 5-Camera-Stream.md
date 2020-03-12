@@ -23,20 +23,15 @@ Pi:
 Client:
 `mplayer -fps 30 -demuxer lavf ffmpeg://tcp://teleskop.local:5000`
 
-### Raspivid via TCP with netcat and ffmpeg
+### Raspivid via TCP with netcat/ffmpeg
 The Pi waits for connection and will reconnect after loosing the connection to the client
 
 Pi:
 `raspivid -t 0 -w 800 -h 600 -rot 90 -ih -fps 25 -l -o - | nc -k -l 5000`
 
 Client:
-`mplayer -fps 30 -demuxer h264es ffmpeg://tcp://teleskop:5000`
-
-### Raspivid via TCP just with netcat
-Pi:
-`raspivid -t 0 -w 800 -h 600 -rot 90 -ih -fps 25 -l -o - | nc -k -l 5000`
-
-Client:
+`mplayer -fps 30 -demuxer h264es ffmpeg://tcp://teleskop.local:5000`
+or
 `nc teleskop.local 5000 | mplayer -fps 30 -demuxer h264es -`
 
 
@@ -45,7 +40,7 @@ Client:
 `nc -u -l -p 5000 | mplayer -fps 50 -demuxer h264es -`
 
 Pi:
-`raspivid --timeout 0 --width 800 --height 600 --framerate 25 --listen --inline --output - --rotation 90 --bitrate 5000000 | nc -u client.local 5000`
+`raspivid --timeout 0 --width 800 --height 600 --framerate 25 --listen --inline --output - --rotation 90 --bitrate 5000000 | nc -u t400.local 5000`
 
 UDP does not check the order of send packets. TCP does.
 
