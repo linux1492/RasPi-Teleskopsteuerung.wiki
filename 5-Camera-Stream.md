@@ -14,7 +14,7 @@ CPU load is very low with all methods on a RPi 3
 
 Here some working examples:
 
-### Raspistill via TCP with netcat (low fps, slow start)
+### Raspistill via TCP with netcat and ffmpeg (low fps, slow start)
 This allows a preview of the image adjustments and to save pictures while running (not implemented here)  
 
 Pi:
